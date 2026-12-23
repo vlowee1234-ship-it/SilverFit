@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SilverFit · 실버핏</title>
+<meta name="description" content="이동의 불편을 함께 해결하는 맞춤형 이동보조 서비스">
+<style>
+:root {
+  --orange: #c74812;
+  --orange-bright: #f57939;
+  --ink: #25282e;
+  --muted: #66707a;
+  --line: #e3e6e9;
+  --bg: #f6f7f8;
+  --pale: #fff1e7;
+  --radius: 18px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea,
+summary {
+  outline-offset: 4px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #3168c2;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  margin-bottom: 12px;
+}
+h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+h3 {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+p {
+  margin-bottom: 14px;
+}
+small {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  display: block;
+  color: var(--orange);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 9px;
+}
+.header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(24px, calc((100vw - 1160px) / 2));
+  gap: 20px;
+}
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.brand > span:not(.brand-icon) {
+  color: var(--orange);
+}
+.brand small {
+  font-size: 0.8rem;
+  margin-left: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.brand-icon {
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  margin-right: 9px;
+}
+.header nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.header form {
+  margin: 0;
+}
+.text-button {
+  background: none;
+  border: 0;
+  padding: 10px 0;
+  color: var(--muted);
+}
+.container {
+  max-width: 1160px;
+  padding: 42px 24px 70px;
+  margin: auto;
+}
+.narrow {
+  max-width: 560px;
+  min-height: 60vh;
+}
+.form-width {
+  max-width: 840px;
+}
+.home-heading,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+.home-heading p:last-child {
+  margin-bottom: 0;
+}
+.button,
+.outline {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 49px;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: background 0.15s;
+}
+.button {
+  background: var(--orange);
+  color: white;
+}
+.button:hover {
+  background: #a83b0e;
+}
+.outline {
+  border-color: var(--line);
+  background: #fff;
+}
+.outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.small {
+  min-height: 40px;
+  padding: 7px 14px;
+  font-size: 0.87rem;
+}
+.white {
+  color: var(--orange);
+  background: #fff;
+}
+.white:hover {
+  background: #fff1e7;
+}
+.request-panel {
+  background: var(--orange);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding: 38px 44px;
+  border-radius: 22px;
+}
+.request-panel h2 {
+  font-size: 2.1rem;
+  line-height: 1.35;
+  letter-spacing: -0.05em;
+  margin: 15px 0;
+}
+.request-panel p {
+  color: #ffeadf;
+  font-size: 0.95rem;
+}
+.pill {
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.light {
+  background: #ffffff21;
+  color: white;
+  border: 1px solid #ffffff40;
+}
+.process-preview {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+}
+.process-preview li {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.process-preview li > span {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff50;
+  border-radius: 15px;
+  background: #ffffff12;
+  flex-shrink: 0;
+}
+.process-preview p {
+  font-size: 0.87rem;
+  margin: 4px 0 0;
+}
+.section {
+  margin-top: 34px;
+}
+.section-heading h2,
+.section-heading h1 {
+  margin-bottom: 0;
+}
+.section-heading > a {
+  font-size: 0.93rem;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.product-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+}
+.product-icon {
+  margin: 24px 24px 10px;
+  border-radius: 16px;
+  width: 76px;
+  height: 76px;
+  background: #fff0e5;
+  display: grid;
+  place-items: center;
+  color: var(--orange);
+}
+.product-icon.tip {
+  background: #eff3f7;
+  color: #495b70;
+}
+.product-icon.holder {
+  background: #f1f3f1;
+  color: #516354;
+}
+.product-content {
+  padding: 12px 24px 22px;
+}
+.product-content .eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+.product-content p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  min-height: 52px;
+}
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+  font-size: 0.83rem;
+}
+.product-bottom span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--muted);
+}
+.product-bottom strong {
+  color: var(--orange);
+  white-space: nowrap;
+}
+.empty {
+  background: #fff;
+  border: 1px dashed #ccd0d5;
+  border-radius: var(--radius);
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.empty p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.empty .outline {
+  margin-left: auto;
+}
+.empty-icon,
+.row-icon {
+  display: grid;
+  place-items: center;
+  color: #8b939d;
+  background: var(--bg);
+  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+.help-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 24px;
+}
+.help-strip svg {
+  color: var(--orange);
+  flex-shrink: 0;
+}
+.help-strip p {
+  margin: 0;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.form > .button {
+  align-self: flex-start;
+}
+.form-width > .form > .button {
+  align-self: stretch;
+  font-size: 1.1rem;
+  min-height: 58px;
+}
+.card .form {
+  margin-top: 18px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.form input:not([type="checkbox"]):not([type="radio"]),
+.form select,
+.form textarea,
+.filter select {
+  width: 100%;
+  background: white;
+  border: 1px solid #cbd0d6;
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font-weight: 400;
+}
+.form textarea {
+  min-height: 102px;
+  resize: vertical;
+}
+.form small {
+  font-weight: 400;
+}
+.form .checkbox {
+  flex-direction: row;
+  align-items: flex-start;
+  font-weight: 400;
+  margin-top: 15px;
+}
+.checkbox input {
+  accent-color: var(--orange);
+  min-width: 20px;
+  min-height: 20px;
+  margin: 4px 6px 0 0;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.card > label {
+  margin-bottom: 18px;
+}
+.step-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 23px;
+}
+.step-heading span {
+  color: var(--orange);
+  background: var(--pale);
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.step-heading h2 {
+  margin: 0;
+}
+.product-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.product-options label {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.product-options .selected {
+  border-color: var(--orange);
+  background: var(--pale);
+}
+.product-options input {
+  accent-color: var(--orange);
+  align-self: flex-start;
+}
+.unit-field {
+  position: relative;
+}
+.unit-field input {
+  padding-right: 45px !important;
+}
+.unit-field span {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.upload {
+  padding: 18px;
+  border: 1px dashed #cbd0d6;
+  border-radius: 12px;
+  background: var(--bg);
+}
+.notice {
+  background: var(--pale);
+  padding: 17px 20px;
+  border-radius: 12px;
+  color: #7c360e;
+  font-size: 0.96rem;
+}
+.error {
+  background: #fff0f0;
+  color: #a02c2c;
+}
+.success {
+  background: #edf6ed;
+  color: #2c612e;
+}
+.config-banner {
+  text-align: center;
+  background: #fff1e7;
+  color: #743b18;
+  font-size: 0.87rem;
+  padding: 10px 24px;
+}
+.preview-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.auth-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+  font-size: 0.94rem;
+  color: var(--orange);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.application-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.application-row h3 {
+  margin: 0;
+}
+.application-row p {
+  font-size: 0.88rem;
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+.application-row .badge {
+  margin-left: auto;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.83rem;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: var(--pale);
+  color: #944214;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge.danger {
+  color: #a02c2c;
+  background: #fff0f0;
+}
+.badge.large {
+  font-size: 1rem;
+  padding: 10px 17px;
+}
+.timeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  padding: 8px 0;
+  margin: 0;
+  gap: 8px;
+}
+.timeline li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #727c86;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.timeline span {
+  background: #eceff2;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+.timeline .active {
+  color: var(--orange);
+}
+.timeline .active span {
+  background: var(--orange);
+  color: white;
+}
+.detail-grid,
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.admin-grid > .card {
+  align-self: start;
+}
+dl {
+  margin: 0;
+}
+dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+dd {
+  margin: 3px 0 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.measurement {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+}
+.measurement dd {
+  margin: 0;
+}
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.file-list a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.history-item {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+.history-item:last-child {
+  border: 0;
+}
+.history-item p {
+  font-size: 0.94rem;
+  white-space: pre-wrap;
+  margin: 7px 0;
+}
+.event-list {
+  padding-left: 24px;
+}
+.event-list li {
+  padding: 6px 0 12px;
+}
+.event-list p {
+  margin: 4px 0;
+}
+.back-link {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+.stats > div {
+  background: white;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.stats span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.stats strong {
+  font-size: 2rem;
+  color: var(--orange);
+}
+.filter {
+  display: flex;
+  gap: 15px;
+  align-items: flex-end;
+  margin: 24px 0;
+}
+.filter label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.table-wrap {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+caption {
+  text-align: left;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+td,
+th {
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: #f6f7f8;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+details {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+details p {
+  margin: 12px 0 0;
+}
+footer {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding: 30px max(24px, calc((100vw - 1112px) / 2));
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+footer .brand {
+  font-size: 1.15rem;
+}
+footer p {
+  margin: 6px 0;
+}
+.mobile-nav {
+  display: none;
+}
+.skip {
+  position: absolute;
+  left: 20px;
+  top: -100px;
+  background: white;
+  z-index: 10;
+  padding: 10px;
+}
+.skip:focus {
+  top: 10px;
+}
+@media (max-width: 800px) {
+  .request-panel {
+    padding: 30px;
+    gap: 25px;
+  }
+  .request-panel h2 {
+    font-size: 1.8rem;
+  }
+  .product-grid {
+    gap: 12px;
+  }
+  .product-content {
+    padding: 10px 17px 18px;
+  }
+  .product-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .brand small {
+    display: none;
+  }
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 20px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+  .header {
+    height: 70px;
+    padding: 0 20px;
+  }
+  .header nav {
+    gap: 14px;
+    font-size: 0.85rem;
+  }
+  .header nav > a:first-child {
+    display: none;
+  }
+  .container {
+    padding: 28px 20px 45px;
+  }
+  .home-heading {
+    align-items: flex-start;
+  }
+  .home-heading > .outline {
+    display: none;
+  }
+  .home-heading h1 {
+    font-size: 1.75rem;
+  }
+  .home-heading .eyebrow {
+    font-size: 0.75rem;
+  }
+  .request-panel {
+    grid-template-columns: 1fr;
+    padding: 27px;
+  }
+  .request-panel h2 {
+    font-size: 1.9rem;
+  }
+  .request-panel br + p {
+    margin-top: 5px;
+  }
+  .process-preview {
+    border-top: 1px solid #ffffff30;
+    padding-top: 24px;
+    gap: 20px;
+  }
+  .process-preview li > span {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+  .process-preview strong {
+    font-size: 0.94rem;
+  }
+  .process-preview p {
+    font-size: 0.83rem;
+  }
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-card {
+    display: flex;
+    align-items: center;
+  }
+  .product-icon {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    margin: 20px 0 20px 20px;
+  }
+  .product-content {
+    padding: 20px;
+    flex: 1;
+  }
+  .product-content p {
+    min-height: 0;
+    margin-bottom: 12px;
+  }
+  .product-content h3 {
+    font-size: 1.06rem;
+  }
+  .product-bottom {
+    flex-direction: row;
+    font-size: 0.8rem;
+    padding-top: 12px;
+  }
+  .section-heading {
+    gap: 12px;
+    align-items: center;
+  }
+  .section-heading h2 {
+    font-size: 1.2rem;
+  }
+  .section-heading > .muted {
+    display: none;
+  }
+  .empty {
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 12px;
+  }
+  .empty .outline {
+    margin: 6px 0 0;
+    width: 100%;
+  }
+  .empty strong {
+    font-size: 1rem;
+  }
+  .empty-icon {
+    display: none;
+  }
+  .help-strip {
+    align-items: flex-start;
+  }
+  .card {
+    padding: 22px;
+  }
+  .field-grid,
+  .detail-grid,
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-options {
+    grid-template-columns: 1fr;
+  }
+  .product-options label {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    column-gap: 10px;
+  }
+  .product-options label small {
+    grid-column: 2;
+  }
+  .application-row {
+    padding: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .application-row .row-icon {
+    display: none;
+  }
+  .application-row .badge {
+    margin-left: 0;
+  }
+  .application-row > div {
+    width: 100%;
+  }
+  .form > .button {
+    align-self: stretch;
+  }
+  .file-list a {
+    font-size: 0.9rem;
+  }
+  .timeline strong {
+    font-size: 0.85rem;
+  }
+  .stats > div {
+    padding: 18px;
+  }
+  .table-wrap {
+    margin: 0 -5px;
+  }
+  .mobile-nav {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    z-index: 5;
+  }
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    min-width: 64px;
+  }
+  .mobile-nav a:nth-child(2) {
+    color: var(--orange);
+  }
+  footer {
+    padding: 25px 20px;
+  }
+  .filter select {
+    max-width: 240px;
+  }
+}
+
+.photo-measurement {
+  margin: 1rem 0 1.5rem;
+}
+.measurement-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.measurement-buttons .button {
+  cursor: pointer;
+  margin: 0;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.measurement-image {
+  position: relative;
+  max-width: 640px;
+  margin: 1rem auto;
+}
+.measurement-surface {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.measurement-surface img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.measurement-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #b94b14;
+  color: white;
+  width: 28px;
+  height: 28px;
+  text-align: center;
+  line-height: 24px;
+  pointer-events: none;
+}
+
+.ai-photo-panel { padding: 20px; margin-block: 20px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 16px; }
+.ai-photo-panel h3 small { display: inline-block; font-size: 13px; color: #9a3412; }
+
+.form input.visually-hidden{width:1px!important;min-height:0!important;padding:0!important;border:0!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">본문 바로가기</a>
+<header class="header"><a class="brand" href="#home"><span class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg></span>Silver<span>Fit</span><small>실버핏</small></a><nav aria-label="주 메뉴" id="nav"><a href="#applications">내 신청</a><a class="outline small" href="#login">로그인</a></nav></header>
+<div class="config-banner">시연용 화면입니다. 입력한 내용은 이 브라우저에만 저장되고 실제로 접수되지 않아요.</div>
+<main id="main"></main>
+<footer><span class="brand">Silver<span>Fit</span></span><p>맞춤형 이동보조 서비스</p><small>치수 확인과 안전성 검토를 거쳐 제작합니다.</small></footer>
+<nav class="mobile-nav" aria-label="모바일 메뉴"><a href="#home"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg>홈</a><a href="#apply"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>신청하기</a><a href="#applications"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>내 신청</a></nav>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 도메인 (원본 lib/domain.ts 와 동일) ---------- */
+  var P = {
+    ramp: { name: '문턱 경사로', description: '문턱과 설치 공간을 측정해 맞춤 제작을 요청하세요.', important: true,
+      fields: { height_mm: '문턱 높이', width_mm: '문턱 너비', depth_mm: '문턱 깊이', available_length_mm: '설치 가능한 길이' } },
+    tip: { name: '미끄럼 방지 지팡이 팁', description: '지팡이 끝에 맞는 교체형 팁을 검토합니다.', important: true,
+      fields: { shaft_diameter_mm: '지팡이 외경', contact_diameter_mm: '희망 접지면 지름', insertion_depth_mm: '삽입 깊이' } },
+    holder: { name: '지팡이 거치대', description: '지팡이를 놓아둘 위치와 고정 방식을 확인합니다.', important: false,
+      fields: { shaft_diameter_mm: '지팡이 외경', mounting_width_mm: '설치면 너비' } }
+  };
+  var STATUS = { submitted: '신청 접수', measuring: '측정 확인', designing: '설계 검토', printing: '시험 제작',
+    safety_review: '안전성 검토', approved: '사용 승인', delivered: '전달 완료', evaluating: '사용 평가',
+    closed: '평가 완료', rejected: '제작 불가' };
+  var FLOW = ['submitted', 'measuring', 'designing', 'printing', 'safety_review', 'approved', 'delivered', 'evaluating', 'closed'];
+  var ROLES = { self: '본인', guardian: '보호자', social_worker: '복지사' };
+  var ICON_OF = { ramp: 'triangle', tip: 'footprints', holder: 'armchair' };
+
+  var I = {
+    footprints: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path>',
+    clipboard: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path>',
+    plus: '<path d="M5 12h14"></path><path d="M12 5v14"></path>',
+    ruler: '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path>',
+    box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>',
+    triangle: '<path d="M22 18a2 2 0 0 1-2 2H3c-1.1 0-1.3-.6-.4-1.3L20.4 4.3c.9-.7 1.6-.4 1.6.7Z"></path>',
+    armchair: '<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"></path><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"></path><path d="M5 18v2"></path><path d="M19 18v2"></path>',
+    check: '<path d="M20 6 9 17l-5-5"></path>'
+  };
+  function ico(n, size, sw) {
+    size = size || 24;
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDate(v) {
+    try { return new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(new Date(v)); }
+    catch (e) { return String(v).slice(0, 10); }
+  }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+    });
+  }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 상태: 이 브라우저에만 저장 ---------- */
+  var KEY = 'silverfit-demo-v1';
+  var S = { user: null, profiles: {}, apps: [] };
+  var photoUrls = {};            // 첨부 사진 미리보기 (이번 방문 동안만)
+  var A = null;                  // 신청서 작성 중 상태
+  var hot = null;
+
+  function loadSaved() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d && Array.isArray(d.apps)) { S.user = d.user || null; S.profiles = d.profiles || {}; S.apps = d.apps; }
+    } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    snap();
+  }
+  function collect() {
+    var o = {};
+    $$('main input, main textarea, main select').forEach(function (e) {
+      if (!e.name || /password|file|hidden|radio/.test(e.type) || e.closest('#mfields')) return;
+      o[e.name] = e.type === 'checkbox' ? e.checked : e.value;
+    });
+    return o;
+  }
+  function snap() {
+    if (!hot || !hot.snapshot) return;
+    try {
+      hot.snapshot(function () {
+        return { S: S, view: location.hash, form: collect(), apply: A ? { kind: A.kind, values: A.values } : null };
+      });
+    } catch (e) {}
+  }
+  function myApps() {
+    return S.user ? S.apps.filter(function (a) { return a.owner === S.user.email; }) : [];
+  }
+
+  /* ---------- 공통 조각 ---------- */
+  var main = $('#main');
+  function go(h) { if (location.hash === '#' + h) route(); else location.hash = h; }
+  function mount(html) { main.innerHTML = html; }
+  function notice(form, kind, text) {
+    var box = form.querySelector(':scope > [aria-live]');
+    if (box) box.innerHTML = text ? '<p class="notice ' + kind + '"' + (kind === 'error' ? ' role="alert"' : '') + '>' + esc(text) + '</p>' : '';
+  }
+  function actionForm(inner, label, extra) {
+    return '<form class="form" ' + (extra || '') + '>' + inner + '<div aria-live="polite"></div><button class="button">' + label + '</button></form>';
+  }
+  function renderNav() {
+    $('#nav').innerHTML = '<a href="#applications">내 신청</a>' + (S.user
+      ? '<form id="signout"><button class="text-button">로그아웃</button></form>'
+      : '<a class="outline small" href="#login">로그인</a>');
+    var f = $('#signout');
+    if (f) f.addEventListener('submit', function (e) {
+      e.preventDefault(); S.user = null; A = null; save(); renderNav(); go('home');
+    });
+  }
+  function row(a, withId) {
+    return '<a class="application-row" href="#app-' + a.id + '"><span class="row-icon">' + ico('clipboard') + '</span><div><h3>' +
+      P[a.product].name + '</h3><p>' + esc(a.beneficiary_name) + ' · ' + fmtDate(a.created_at) + (withId ? ' · ' + a.id.slice(0, 8) : '') +
+      '</p></div><span class="badge' + (a.status === 'rejected' ? ' danger' : '') + '">' + STATUS[a.status] + '</span></a>';
+  }
+  function productCard(k) {
+    var p = P[k];
+    return '<a class="product-card" href="#apply-' + k + '"><div class="product-icon ' + k + '">' + ico(ICON_OF[k], 42, 1.4) +
+      '</div><div class="product-content"><span class="eyebrow">' + (k === 'holder' ? '선택 품목' : '이동보조') + '</span><h3>' + p.name +
+      '</h3><p>' + p.description + '</p><div class="product-bottom"><span>' + ico('shield', 16) +
+      (p.important ? '안전 검증 필수' : '고정 상태 검토') + '</span><strong>신청하기</strong></div></div></a>';
+  }
+
+  /* ---------- 홈 ---------- */
+  function viewHome() {
+    var v = S.user, apps = myApps().slice(0, 2);
+    var status = apps.length
+      ? '<div class="list">' + apps.map(function (a) { return row(a, false); }).join('') + '</div>'
+      : '<div class="empty"><span class="empty-icon">' + ico('clipboard', 28) + '</span><div><strong>' +
+        (v ? '아직 신청한 보조장치가 없어요' : '로그인하면 신청 현황을 확인할 수 있어요') +
+        '</strong><p>접수부터 전달까지 진행 상황을 한곳에서 확인하세요.</p></div><a class="outline" href="' +
+        (v ? '#apply' : '#login') + '">' + (v ? '첫 신청하기' : '로그인하기') + '</a></div>';
+    mount('<div class="container"><div class="home-heading"><div><p class="eyebrow">SILVERFIT · 이동보조</p><h1>' +
+      (v && v.name ? esc(v.name) + '님, 안녕하세요' : '일상에 맞추는, 더 편안한 이동') +
+      '</h1><p class="muted">작은 불편부터 알려주세요. 함께 측정하고, 맞춰갑니다.</p></div><a class="outline" href="#applications">' +
+      ico('clipboard', 18) + '내 신청 확인</a></div>' +
+      '<section class="request-panel"><div><span class="pill light">맞춤 제작 신청</span><h2>어디에서 이동이<br>불편하신가요?</h2>' +
+      '<p>본인, 보호자, 복지사 누구나 신청할 수 있어요.<br>불편한 상황과 치수를 알려주시면 담당자가 확인합니다.</p>' +
+      '<a class="button white" href="#apply">' + ico('plus', 20) + '새 신청 시작하기</a></div><ol class="process-preview">' +
+      '<li><span>' + ico('ruler') + '</span><div><strong>생활환경에 맞게 측정</strong><p>문턱·지팡이·설치 공간을 확인해요.</p></div></li>' +
+      '<li><span>' + ico('box') + '</span><div><strong>개인에게 맞는 설계와 제작</strong><p>측정값을 바탕으로 시험 제작해요.</p></div></li>' +
+      '<li><span>' + ico('shield') + '</span><div><strong>검증을 마친 뒤 전달</strong><p>담당자가 출력물의 안전성을 검토해요.</p></div></li></ol></section>' +
+      '<section class="section"><div class="section-heading"><div><span class="eyebrow">맞춤형 보조장치</span><h2>필요한 도움을 선택하세요</h2></div>' +
+      '<span class="muted">3가지 이동보조 품목</span></div><div class="product-grid">' + productCard('ramp') + productCard('tip') + productCard('holder') + '</div></section>' +
+      '<section class="section"><div class="section-heading"><h2>내 신청 현황</h2><a href="#applications">전체 보기</a></div>' + status + '</section>' +
+      '<div class="help-strip">' + ico('check', 22) + '<p>사진에는 얼굴·주소가 보이지 않게 촬영해 주세요. 보조장치와 설치 공간만 있으면 충분해요.</p></div></div>');
+  }
+
+  /* ---------- 계정 ---------- */
+  var nextAfterLogin = 'applications';
+  function viewAuth(mode) {
+    var sign = mode === 'signup', reset = mode === 'forgot';
+    var fields = (sign
+      ? '<label>이름<input name="name" autocomplete="name" required maxlength="60"></label>' +
+        '<label>주로 누구를 위해 신청하시나요?<select name="role"><option value="self">본인</option><option value="guardian">보호자</option><option value="social_worker">복지사</option></select></label>'
+      : '') +
+      '<label>이메일<input name="email" type="email" autocomplete="email" required></label>' +
+      (reset ? '' : '<label>비밀번호<input name="password" type="password"' + (sign ? ' minlength="12" autocomplete="new-password"' : ' autocomplete="current-password"') +
+        ' required>' + (sign ? '<small>12자 이상으로 입력해 주세요.</small>' : '') + '</label>');
+    mount('<div class="container narrow"><span class="eyebrow">SILVERFIT 계정</span><h1>' +
+      (sign ? '함께 시작해요' : reset ? '비밀번호 재설정' : '다시 만나 반가워요') + '</h1><p class="muted">' +
+      (sign ? '사용하실 이메일과 이름을 입력해 주세요.' : '이메일로 로그인하고 신청 현황을 확인하세요.') + '</p><div class="card">' +
+      actionForm(fields, sign ? '회원가입' : reset ? '재설정 이메일 받기' : '로그인') +
+      '<div class="auth-links"><a href="' + (sign ? '#login' : '#signup') + '">' + (sign ? '이미 계정이 있어요' : '처음 방문하셨나요? 회원가입') + '</a>' +
+      (reset ? '' : '<a href="#forgot">비밀번호 찾기</a>') + '</div></div></div>');
+    var form = $('form', main);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim().toLowerCase();
+      if (form.password) form.password.value = '';      // 비밀번호는 저장하지도, 어디로 보내지도 않음
+      if (reset) { notice(form, '', '시연용 화면이라 재설정 이메일은 실제로 발송되지 않아요.'); return; }
+      if (sign) S.profiles[email] = { name: form.name.value.trim(), role: form.role.value };
+      var p = S.profiles[email] || {};
+      S.user = { email: email, name: p.name || '', role: p.role || 'self' };
+      save(); renderNav();
+      var n = nextAfterLogin; nextAfterLogin = 'applications'; go(n);
+    });
+  }
+  function requireUser(next) {
+    if (S.user) return true;
+    nextAfterLogin = next || 'applications';
+    location.replace('#login');
+    return false;
+  }
+
+  /* ---------- 신청서 ---------- */
+  var PM_LABELS = ['기준물 시작점', '기준물 끝점', '측정 대상 시작점', '측정 대상 끝점'];
+  function estimateLength(points, width, height, referenceMm) {
+    if (points.length !== 4 || !isFinite(referenceMm) || referenceMm <= 0 || width <= 0 || height <= 0)
+      throw new Error('기준물과 측정 지점을 확인해 주세요.');
+    var dist = function (a, b) { return Math.hypot((a.x - b.x) * width, (a.y - b.y) * height); };
+    var reference = dist(points[0], points[1]), target = dist(points[2], points[3]);
+    if (reference < 20 || target < 5) throw new Error('측정 지점이 너무 가깝습니다. 더 가까이 촬영해 주세요.');
+    var mm = Math.round((target / reference) * referenceMm * 10) / 10;
+    if (!isFinite(mm) || mm <= 0 || mm > 10000) throw new Error('측정 범위를 확인해 주세요.');
+    return mm;
+  }
+  function freshApply(kind) {
+    return { kind: kind, values: {}, evidence: {}, photo: null, url: '', size: { width: 0, height: 0 }, points: [],
+      reference: '100', field: Object.keys(P[kind].fields)[0], busy: false, error: '', seq: 0 };
+  }
+  function viewApply(initial) {
+    if (!A || (initial && A.kind !== initial)) A = freshApply(initial || (A && A.kind) || 'ramp');
+    var options = Object.keys(P).map(function (k) {
+      return '<label class="' + (A.kind === k ? 'selected' : '') + '"><input type="radio" name="product" value="' + k + '"' + (A.kind === k ? ' checked' : '') +
+        '><strong>' + P[k].name + '</strong><small>' + (P[k].important ? '안전 검증 필수' : '선택 품목') + '</small></label>';
+    }).join('');
+    var inner =
+      '<section class="card"><div class="step-heading"><span>01</span><h2>필요한 보조장치</h2></div><div class="product-options">' + options + '</div></section>' +
+      '<section class="card"><div class="step-heading"><span>02</span><h2>신청자와 사용 환경</h2></div><div class="field-grid">' +
+      '<label>신청하는 분<select name="applicant_role"><option value="self">본인</option><option value="guardian">보호자</option><option value="social_worker">복지사</option></select></label>' +
+      '<label>사용하실 분의 이름<input name="beneficiary_name" required maxlength="60" autocomplete="name"></label>' +
+      '<label>연락 가능한 전화번호<input name="contact" type="tel" autocomplete="tel" required minlength="8" maxlength="30" placeholder="010-0000-0000"></label></div>' +
+      '<label>어떤 상황에서 불편하신가요?<textarea name="problem" required minlength="5" maxlength="2000" placeholder="예: 지팡이를 짚고 현관 문턱을 넘기 어려워요."></textarea></label>' +
+      '<label>사용 장소와 바닥·설치 환경<textarea name="environment" required minlength="2" maxlength="1000" placeholder="실내/실외, 바닥 재질, 물기 여부, 이동보조기 사용 여부 등을 알려주세요. 거치대는 고정 방식도 적어주세요."></textarea></label></section>' +
+      '<section class="card"><div class="step-heading"><span>03</span><h2>치수와 사진</h2></div>' +
+      '<p class="muted">모든 치수의 단위는 mm입니다. 정확한 값을 모르면 담당자와 측정한 뒤 신청해 주세요.</p>' +
+      '<div class="photo-measurement" id="pm"></div><div class="field-grid" id="mfields"></div></section>' +
+      '<section class="card"><h2>신청 전 확인</h2><p>문턱 경사로와 지팡이 팁은 낙상에 영향을 줄 수 있습니다. 신청은 제작 요청이며, 담당자가 치수와 시험 결과를 검토한 뒤 사용을 승인합니다.</p>' +
+      '<details><summary>참여 및 개인정보 처리 동의 내용</summary><p>이름, 연락처, 생활환경, 치수, 사진을 맞춤 제작·연락·사용 평가 목적으로 수집합니다. 신청자와 권한을 부여받은 운영 담당자만 조회합니다. 보호자·복지사는 사용하실 분에게 내용을 설명하고 동의를 확인해 주세요. 참여 종료 후 1년 이내 삭제하며, 동의 철회·삭제는 담당 기관에 요청할 수 있습니다. 동의하지 않으면 신청할 수 없습니다. (동의서 v1, 2026.10.09)</p></details>' +
+      '<label class="checkbox"><input type="checkbox" name="consent" required><span>참여와 개인정보 처리에 동의하며, 대리 신청 시 본인의 동의를 확인했습니다.</span></label></section>';
+    mount('<div class="container form-width"><span class="eyebrow">맞춤형 이동보조</span><h1>새 보조장치 신청</h1>' +
+      '<p class="muted">사용하실 분의 생활환경에 맞춰 함께 준비합니다.</p>' + actionForm(inner, '신청 접수하기', 'id="apply-form"') + '</div>');
+    var form = $('#apply-form');
+    if (S.user) form.applicant_role.value = S.user.role || 'self';
+    renderPM(); renderFields();
+
+    $$('input[name=product]', form).forEach(function (r) {
+      r.addEventListener('change', function () {
+        var keep = { photo: A.photo, url: A.url, size: A.size, reference: A.reference };
+        A = freshApply(r.value); A.photo = keep.photo; A.url = keep.url; A.size = keep.size; A.reference = keep.reference;
+        $$('.product-options label', form).forEach(function (l) { l.className = $('input', l).checked ? 'selected' : ''; });
+        renderPM(); renderFields(); snap();
+      });
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); submitApply(form); });
+  }
+  function renderFields() {
+    var box = $('#mfields'); if (!box) return;
+    box.innerHTML = Object.keys(P[A.kind].fields).map(function (k) {
+      return '<label>' + P[A.kind].fields[k] + '<div class="unit-field"><input type="number" inputmode="decimal" name="' + k + '" value="' +
+        esc(A.values[k] || '') + '" step="0.1" min="0.1" max="10000" required><span>mm</span></div>' +
+        (A.evidence[k] ? '<small>사진 추정값 · 실측 확인 필요</small>' : '') + '</label>';
+    }).join('');
+    $$('input', box).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        A.values[inp.name] = inp.value;
+        if (A.evidence[inp.name]) {
+          delete A.evidence[inp.name];
+          var s = $('small', inp.closest('label')); if (s) s.remove();
+        }
+      });
+    });
+  }
+  function renderPM() {
+    var box = $('#pm'); if (!box) return;
+    var fieldOpts = Object.keys(P[A.kind].fields).map(function (k) {
+      return '<option value="' + k + '"' + (A.field === k ? ' selected' : '') + '>' + P[A.kind].fields[k] + '</option>';
+    }).join('');
+    var body = '';
+    if (A.url) {
+      body =
+        '<section class="ai-photo-panel" aria-label="AI 사진 분석"><h3>기준물 없이 AI로 분석 <small>실험 기능</small></h3>' +
+        '<p>AI가 찾은 영역의 화면상 가로·세로 추정치입니다. 문턱 높이·지팡이 외경 등 제작 치수와 다를 수 있으며, 제작 전 실측이 필요합니다. 결과는 입력한 제작 치수를 변경하지 않습니다.</p>' +
+        '<p role="status">AI 분석 서버 연결 전입니다. 지금은 기준물 측정과 직접 입력을 이용해 주세요.</p>' +
+        '<label class="checkbox"><input type="checkbox" disabled><span>이 사진을 운영자가 연결한 AI 서버에 전송해 분석하는 데 동의합니다. 얼굴·주소를 제외해 주세요. AI 서버는 사진을 저장하지 않습니다.</span></label>' +
+        '<button type="button" class="button secondary" disabled>사진만으로 AI 분석</button></section>' +
+        '<h3>기준물로 치수 계산</h3><div class="field-grid"><label>기준물의 실제 길이 (mm)<input id="pm-ref" type="number" min="0.1" max="10000" step="0.1" value="' + esc(A.reference) + '"></label>' +
+        '<label>측정할 치수<select id="pm-field">' + fieldOpts + '</select></label></div>' +
+        '<p aria-live="polite" id="pm-prompt"></p>' +
+        '<div class="measurement-image"><button type="button" class="measurement-surface" id="pm-surface"><img src="' + A.url + '" alt="치수를 측정할 사진"></button><span id="pm-points"></span></div>' +
+        '<div class="measurement-buttons"><button class="button secondary" type="button" id="pm-undo">마지막 지점 취소</button>' +
+        '<button class="button" type="button" id="pm-calc">치수 계산·입력</button></div>';
+    }
+    box.innerHTML =
+      '<h3>사진 촬영과 치수 분석</h3><p>자로 잰 기준 길이를 대상과 같은 평면에 놓고 정면에서 촬영해 주세요. 얼굴·주소는 제외하고, 카드 대신 자 또는 개인정보가 없는 기준물을 사용해 주세요.</p>' +
+      '<div class="measurement-buttons"><label class="button secondary">사진 촬영<input class="visually-hidden pm-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label>' +
+      '<label class="button secondary">사진 선택<input class="visually-hidden pm-file" type="file" accept="image/jpeg,image/png,image/webp"></label>' +
+      '<button type="button" class="button secondary" id="pm-clear">사진 삭제</button></div>' +
+      (A.busy ? '<p role="status">사진을 준비하고 있습니다…</p>' : '') + body +
+      (A.error ? '<p role="alert" class="notice error">' + esc(A.error) + '</p>' : '') +
+      '<p class="notice">기준 길이와 네 지점을 지정하면 비율로 자동 계산합니다. AI 물체 인식이나 깊이 측정은 지원하지 않습니다. 원근·곡면·촬영 각도에 따른 오차가 있으므로 제작 전 실측이 필요합니다. 삽입 깊이·희망 크기처럼 사진에서 보이지 않는 치수는 직접 입력해 주세요.</p>';
+
+    $$('.pm-file', box).forEach(function (inp) {
+      inp.addEventListener('change', function () { var f = inp.files && inp.files[0]; if (f) loadPhoto(f); inp.value = ''; });
+    });
+    $('#pm-clear', box).addEventListener('click', function () {
+      A.seq++; A.busy = false; A.url = ''; A.photo = null; A.points = []; A.evidence = {}; A.error = '';
+      renderPM(); renderFields();
+    });
+    if (!A.url) return;
+    $('#pm-ref', box).addEventListener('input', function (e) { A.reference = e.target.value; A.points = []; updatePoints(); });
+    $('#pm-field', box).addEventListener('change', function (e) { A.field = e.target.value; A.points = A.points.slice(0, 2); updatePoints(); });
+    $('#pm-surface', box).addEventListener('click', function (e) {
+      if (A.points.length >= 4) return;
+      var r = e.currentTarget.getBoundingClientRect();
+      A.points.push({ x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) });
+      updatePoints();
+    });
+    $('#pm-undo', box).addEventListener('click', function () { A.points.pop(); updatePoints(); });
+    $('#pm-calc', box).addEventListener('click', function () {
+      try {
+        var mm = estimateLength(A.points, A.size.width, A.size.height, Number(A.reference));
+        A.values[A.field] = String(mm);
+        A.evidence[A.field] = { method: 'photo-reference-v1', field: A.field, reference_mm: Number(A.reference),
+          image_width: A.size.width, image_height: A.size.height, points: A.points.slice(), estimated_mm: mm };
+        A.error = '';
+      } catch (err) { A.error = err.message; }
+      renderPM(); renderFields();
+    });
+    updatePoints();
+  }
+  function updatePoints() {
+    var n = A.points.length, prompt = $('#pm-prompt'); if (!prompt) return;
+    prompt.textContent = n < 4 ? (n + 1) + '/4: 사진에서 ' + PM_LABELS[n] + '을 눌러 주세요.' : '네 지점을 지정했습니다. 계산 결과를 치수에 적용할 수 있습니다.';
+    $('#pm-surface').setAttribute('aria-label', n < 4 ? '사진에서 ' + PM_LABELS[n] + ' 지정' : '측정 지점 지정 완료');
+    $('#pm-points').innerHTML = A.points.map(function (p, i) {
+      return '<span class="measurement-point" style="left:' + (p.x * 100) + '%;top:' + (p.y * 100) + '%">' + (i + 1) + '</span>';
+    }).join('');
+    $('#pm-undo').disabled = !n; $('#pm-calc').disabled = n !== 4;
+  }
+  function validatePhoto(file) {
+    if (['image/jpeg', 'image/png', 'image/webp'].indexOf(file.type) < 0 || file.size > 10 * 1024 * 1024 || file.size === 0)
+      throw new Error('사진은 JPG·PNG·WebP 형식, 10MB 이하로 올려 주세요.');
+  }
+  function loadPhoto(file) {
+    var ticket = ++A.seq, mine = A;
+    A.busy = true; A.error = ''; A.url = ''; A.photo = null; A.points = []; A.evidence = {};
+    renderPM(); renderFields();
+    Promise.resolve().then(function () {
+      validatePhoto(file);
+      return createImageBitmap(file, { imageOrientation: 'from-image' });
+    }).then(function (bitmap) {
+      var scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      if (bitmap.close) bitmap.close();
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (b) { b ? resolve({ blob: b, w: canvas.width, h: canvas.height }) : reject(new Error('사진을 처리할 수 없습니다.')); }, 'image/jpeg', 0.8);
+      });
+    }).then(function (r) {
+      if (r.blob.size > 2 * 1024 * 1024) throw new Error('사진이 너무 큽니다. 더 작은 사진을 선택해 주세요.');
+      if (mine !== A || ticket !== A.seq) return;
+      A.photo = { name: 'measurement.jpg' }; A.size = { width: r.w, height: r.h }; A.url = URL.createObjectURL(r.blob); A.busy = false;
+      renderPM();
+    }).catch(function (e) {
+      if (mine !== A || ticket !== A.seq) return;
+      A.busy = false; A.error = (e && e.message) || '사진 처리 실패'; renderPM();
+    });
+  }
+  function submitApply(form) {
+    var bad = '입력 내용을 확인해 주세요. 필수 항목, 치수 범위, 글자 수를 확인해 주세요.';
+    var d = { beneficiary_name: form.beneficiary_name.value.trim(), contact: form.contact.value.trim(),
+      environment: form.environment.value.trim(), problem: form.problem.value.trim(), applicant_role: form.applicant_role.value };
+    var m = {}, ok = d.beneficiary_name.length >= 1 && d.beneficiary_name.length <= 60 && /^[0-9+()\- ]{8,30}$/.test(d.contact) &&
+      d.environment.length >= 2 && d.environment.length <= 1000 && d.problem.length >= 5 && d.problem.length <= 2000 && form.consent.checked;
+    Object.keys(P[A.kind].fields).forEach(function (k) {
+      var v = Number(form[k].value); m[k] = v;
+      if (form[k].value === '' || !isFinite(v) || v <= 0 || v > 10000) ok = false;
+    });
+    if (!ok) { notice(form, 'error', bad); return; }
+    var evidence = Object.keys(A.evidence).map(function (k) { return A.evidence[k]; });
+    for (var i = 0; i < evidence.length; i++)
+      if (m[evidence[i].field] !== evidence[i].estimated_mm) { notice(form, 'error', '사진 치수와 입력값을 확인해 주세요.'); return; }
+    var now = new Date().toISOString(), id = uuid(), photos = [];
+    if (A.photo) { var pid = uuid(); photos.push({ id: pid, original_name: A.photo.name }); photoUrls[pid] = A.url; }
+    S.apps.unshift({ id: id, owner: S.user.email, product: A.kind, applicant_role: d.applicant_role, beneficiary_name: d.beneficiary_name,
+      contact: d.contact, environment: d.environment, problem: d.problem, measurements: m, measurement_evidence: evidence,
+      status: 'submitted', created_at: now, updated_at: now, photos: photos,
+      events: [{ to_status: 'submitted', reason: '신청을 접수했습니다.', created_at: now }] });
+    A = null; save(); go('app-' + id);
+  }
+
+  /* ---------- 내 신청 목록 ---------- */
+  function viewList() {
+    var apps = myApps();
+    mount('<div class="container"><div class="section-heading"><div><span class="eyebrow">나의 실버핏</span><h1>내 신청 현황</h1></div>' +
+      '<a class="button" href="#apply">' + ico('plus', 18) + '새 신청</a></div>' +
+      (apps.length
+        ? '<div class="list">' + apps.map(function (a) { return row(a, true); }).join('') + '</div>'
+        : '<div class="empty">' + ico('clipboard', 32) + '<div><h2>아직 신청한 보조장치가 없어요</h2><p>불편한 상황을 알려주시면 담당자가 확인합니다.</p></div><a href="#apply" class="outline">첫 신청하기</a></div>') +
+      '</div>');
+  }
+
+  /* ---------- 신청 상세 ---------- */
+  function viewDetail(id, flash) {
+    var a = myApps().filter(function (x) { return x.id === id; })[0];
+    if (!a) return viewNotFound();
+    var idx = FLOW.indexOf(a.status);
+    var photos = a.photos.length
+      ? a.photos.map(function (p) { return '<a class="outline" href="#" data-photo="' + p.id + '">' + esc(p.original_name) + ' · 사진 보기</a>'; }).join('')
+      : '<p class="muted">첨부한 사진이 없습니다.</p>';
+    mount('<div class="container"><a href="#applications" class="back-link">신청 목록으로</a>' +
+      '<div class="section-heading"><div><p class="eyebrow">신청 ' + id.slice(0, 8) + '</p><h1>' + P[a.product].name + '</h1><p class="muted">' +
+      esc(a.beneficiary_name) + ' · ' + fmtDate(a.created_at) + ' 접수</p></div><span class="badge large">' + STATUS[a.status] + '</span></div>' +
+      (a.measurement_evidence && a.measurement_evidence.length
+        ? '<p class="notice">일부 치수는 사진 기준물 비율로 계산한 추정값입니다. 제작 전 실측을 확인해 주세요. 사진 업로드가 실패한 경우 측정 근거 사진을 다시 첨부해야 합니다.</p>' : '') +
+      '<section class="card"><h2>진행 상황</h2><ol class="timeline">' + FLOW.map(function (s, i) {
+        return '<li class="' + (i <= idx ? 'active' : '') + '"><span>' + (i + 1) + '</span><strong>' + STATUS[s] + '</strong></li>';
+      }).join('') + '</ol></section>' +
+      '<div class="detail-grid section"><section class="card"><h2>신청 정보</h2><dl><dt>신청 구분</dt><dd>' + ROLES[a.applicant_role] +
+      '</dd><dt>연락처</dt><dd>' + esc(a.contact) + '</dd><dt>불편한 상황</dt><dd>' + esc(a.problem) + '</dd><dt>사용 환경</dt><dd>' + esc(a.environment) + '</dd></dl></section>' +
+      '<section class="card"><h2>측정값</h2><dl>' + Object.keys(P[a.product].fields).map(function (k) {
+        return '<div class="measurement"><dt>' + P[a.product].fields[k] + '</dt><dd><strong>' + esc(a.measurements[k]) + '</strong> mm</dd></div>';
+      }).join('') + '</dl><p class="muted">담당자가 제작 전 측정값을 확인합니다.</p></section></div>' +
+      '<section class="card section"><h2>상황 사진</h2><div class="file-list">' + photos + '</div><div id="photo-preview"></div>' +
+      actionForm('<label>사진 선택<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><small>10MB 이하 · 얼굴·주소는 제외해 주세요.</small></label>', '사진 추가', 'id="photo-form"') + '</section>' +
+      '<section class="section"><h2>설계·제작 이력</h2><div class="detail-grid"><div class="card"><h3>설계 파일 버전</h3><p class="muted">설계 준비 전입니다.</p></div>' +
+      '<div class="card"><h3>프린팅 작업</h3><p class="muted">출력물 기록이 없습니다.</p></div></div></section>' +
+      '<section class="card section"><h2>안전성 검토</h2><p class="muted">아직 검토 결과가 등록되지 않았습니다.</p>' +
+      '<small>통과 기록은 해당 설계와 출력물에만 적용됩니다. 상태가 ‘사용 승인’ 이후인지 확인해 주세요.</small></section>' +
+      '<section class="card section"><h2>사용 후기와 개선 요청</h2><p class="muted">등록된 의견이 없습니다.</p></section>' +
+      '<section class="card section"><h2>진행 기록</h2><ol class="event-list">' + a.events.map(function (e) {
+        return '<li><strong>' + STATUS[e.to_status] + '</strong><p>' + esc(e.reason) + '</p><small>' + fmtDate(e.created_at) + '</small></li>';
+      }).join('') + '</ol></section></div>');
+
+    $$('[data-photo]', main).forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var url = photoUrls[link.dataset.photo], box = $('#photo-preview');
+        if (box.dataset.shown === link.dataset.photo) { box.innerHTML = ''; box.dataset.shown = ''; return; }
+        box.dataset.shown = link.dataset.photo;
+        box.innerHTML = url ? '<div class="measurement-image"><img src="' + url + '" alt="첨부한 사진" style="width:100%;height:auto;display:block;border-radius:12px"></div>'
+          : '<p class="muted">시연용 화면에서는 페이지를 새로 연 뒤에는 사진을 다시 볼 수 없어요.</p>';
+      });
+    });
+    var pf = $('#photo-form');
+    if (flash) notice(pf, 'success', flash);
+    pf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var file = pf.photo.files && pf.photo.files[0];
+      try { if (!file) throw new Error('사진을 선택해 주세요.'); validatePhoto(file); }
+      catch (err) { notice(pf, 'error', err.message); return; }
+      var pid = uuid();
+      a.photos.push({ id: pid, original_name: file.name.slice(0, 200) });
+      photoUrls[pid] = URL.createObjectURL(file);
+      save(); viewDetail(id, '사진을 추가했습니다.');
+    });
+  }
+
+  /* ---------- 안내 화면 ---------- */
+  function viewPrivacy() {
+    mount('<div class="container narrow"><h1>개인정보 처리 안내</h1><section class="card"><h2>SilverFit 실버핏</h2>' +
+      '<p>맞춤형 이동보조 제작 신청·연락·사용 평가를 위해 계정 이메일, 이름, 신청자 역할, 연락처, 생활환경, 치수, 선택한 사진과 사용 후 의견을 처리합니다. 보호자·복지사는 당사자에게 설명하고 동의를 확인해야 합니다.</p>' +
+      '<h2>저장과 접근</h2><p>계정·신청 정보와 사진은 Supabase 인증·DB·비공개 저장소를 이용합니다. 본인과 권한이 부여된 운영 담당자만 조회할 수 있습니다. 사진에 얼굴·주소 등 불필요한 정보를 포함하지 마세요.</p>' +
+      '<h2>선택적 AI 분석</h2><p>별도 동의 후 선택한 사진과 품목이 운영자가 구성한 AI 서버에 전송됩니다. AI 서버는 사진을 보관하지 않습니다. 남용 방지용 계정 ID와 요청 시각이 기록됩니다. 분석 결과는 참고용이며, 실제 제작 치수나 안전성 검증을 대신하지 않습니다.</p>' +
+      '<h2>보유·삭제 요청</h2><p>기존 참여 동의서에 따라 참여 종료 후 1년 이내 삭제를 원칙으로 합니다. 안전성 기록 등의 별도 보존 필요 여부와 처리 일정을 담당자가 확인합니다. 계정 삭제 요청은 앱의 계정 화면 또는 아래 페이지에서 접수할 수 있습니다. 요청 접수는 즉시 삭제 완료를 뜻하지 않습니다.</p>' +
+      '<a href="#account-deletion">계정·개인정보 삭제 요청</a>' +
+      '<p class="notice">운영 책임 기관의 명칭·연락처, 위탁·국외 이전 세부사항과 보존 기준은 스토어 제출 및 실제 참여자 모집 전에 운영자가 확정해 이 안내에 반영해야 합니다.</p></section></div>');
+  }
+  function viewDeletion() {
+    mount('<div class="container narrow"><h1>계정·개인정보 삭제 요청</h1><section class="card">' +
+      '<p>계정, 신청 내용과 사진의 삭제를 요청할 수 있습니다. 담당자가 본인 확인과 안전성 기록 등의 보존 필요 여부를 검토해 처리합니다. 요청 즉시 삭제되지는 않습니다.</p>' +
+      (S.user
+        ? actionForm('<label class="checkbox"><input type="checkbox" name="confirm" required><span>본인 계정 및 관련 개인정보의 삭제를 요청합니다.</span></label>', '삭제 요청 접수')
+        : '<a class="button" href="#login">본인 계정으로 로그인</a>') + '</section></div>');
+    var form = $('form', main);
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.confirm.checked) { notice(form, 'error', '삭제 요청 의사를 확인해 주세요.'); return; }
+      notice(form, 'success', '삭제 요청이 접수됐습니다. 담당자가 확인해 처리합니다. 아직 삭제된 상태는 아닙니다.');
+      form.reset();
+    });
+    else { var l = $('a.button', main); if (l) l.addEventListener('click', function () { nextAfterLogin = 'account-deletion'; }); }
+  }
+  function viewNotFound() {
+    mount('<div class="container narrow"><h1>신청을 찾을 수 없어요</h1><p>접근할 수 없는 신청이거나 주소가 올바르지 않습니다.</p><a class="button" href="#applications">내 신청으로</a></div>');
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function route() {
+    var h = location.hash.slice(1) || 'home';
+    if (h === 'main') return;
+    if (h === 'home') viewHome();
+    else if (h === 'login') viewAuth('login');
+    else if (h === 'signup') viewAuth('signup');
+    else if (h === 'forgot' || h === 'reset') viewAuth('forgot');
+    else if (h === 'apply' || /^apply-(ramp|tip|holder)$/.test(h)) { if (!requireUser()) return; viewApply(h.slice(6) || null); }
+    else if (h === 'applications') { if (!requireUser()) return; viewList(); }
+    else if (h.indexOf('app-') === 0) { if (!requireUser()) return; viewDetail(h.slice(4)); }
+    else if (h === 'privacy') viewPrivacy();
+    else if (h === 'account-deletion') viewDeletion();
+    else viewNotFound();
+    window.scrollTo(0, 0);
+    snap();
+  }
+  $('.skip').addEventListener('click', function (e) { e.preventDefault(); main.setAttribute('tabindex', '-1'); main.focus(); });
+  addEventListener('hashchange', route);
+  addEventListener('input', snap, true);
+
+  function start(d) {
+    loadSaved();
+    if (d && d.S && Array.isArray(d.S.apps)) S = d.S;
+    if (d && d.apply && P[d.apply.kind]) { A = freshApply(d.apply.kind); A.values = d.apply.values || {}; }
+    renderNav(); route();
+    if (d && d.form && d.view === location.hash) {
+      Object.keys(d.form).forEach(function (k) {
+        var e = $('main [name="' + k + '"]'); if (!e) return;
+        if (e.type === 'checkbox') e.checked = !!d.form[k]; else e.value = d.form[k];
+      });
+    }
+  }
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+
+</script>
+</body>
+</html>
