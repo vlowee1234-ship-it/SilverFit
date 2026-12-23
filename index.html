@@ -1081,6 +1081,7 @@ footer p {
 .ai-photo-panel { padding: 20px; margin-block: 20px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 16px; }
 .ai-photo-panel h3 small { display: inline-block; font-size: 13px; color: #9a3412; }
 
+.product-icon.handle{color:#516354;background:#f1f3f1}
 .form input.visually-hidden{width:1px!important;min-height:0!important;padding:0!important;border:0!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -1102,6 +1103,8 @@ footer p {
       fields: { height_mm: '문턱 높이', width_mm: '문턱 너비', depth_mm: '문턱 깊이', available_length_mm: '설치 가능한 길이' } },
     tip: { name: '미끄럼 방지 지팡이 팁', description: '지팡이 끝에 맞는 교체형 팁을 검토합니다.', important: true,
       fields: { shaft_diameter_mm: '지팡이 외경', contact_diameter_mm: '희망 접지면 지름', insertion_depth_mm: '삽입 깊이' } },
+    handle: { name: '걸이식 손잡이', description: '앉았다 일어설 때 짚을 수 있게, 걸어 둘 곳에 맞춰 제작합니다.', important: true,
+      fields: { edge_thickness_mm: '거는 곳(상판) 두께', edge_depth_mm: '걸 수 있는 깊이', edge_height_mm: '바닥에서 거는 곳까지 높이' } },
     holder: { name: '지팡이 거치대', description: '지팡이를 놓아둘 위치와 고정 방식을 확인합니다.', important: false,
       fields: { shaft_diameter_mm: '지팡이 외경', mounting_width_mm: '설치면 너비' } }
   };
@@ -1110,7 +1113,8 @@ footer p {
     closed: '평가 완료', rejected: '제작 불가' };
   var FLOW = ['submitted', 'measuring', 'designing', 'printing', 'safety_review', 'approved', 'delivered', 'evaluating', 'closed'];
   var ROLES = { self: '본인', guardian: '보호자', social_worker: '복지사' };
-  var ICON_OF = { ramp: 'triangle', tip: 'footprints', holder: 'armchair' };
+  var ORDER = ['ramp', 'tip', 'handle'];
+  var ICON_OF = { ramp: 'triangle', tip: 'footprints', handle: 'handle', holder: 'armchair' };
 
   var I = {
     footprints: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path>',
@@ -1121,6 +1125,7 @@ footer p {
     shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>',
     triangle: '<path d="M22 18a2 2 0 0 1-2 2H3c-1.1 0-1.3-.6-.4-1.3L20.4 4.3c.9-.7 1.6-.4 1.6.7Z"></path>',
     armchair: '<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"></path><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"></path><path d="M5 18v2"></path><path d="M19 18v2"></path>',
+    handle: '<path d="M8 13V9a4 4 0 0 1 8 0v4"></path><path d="M3 13h18"></path><path d="M3 13v3h18v-3"></path><path d="M6 16v5"></path><path d="M18 16v5"></path>',
     check: '<path d="M20 6 9 17l-5-5"></path>'
   };
   function ico(n, size, sw) {
@@ -1231,11 +1236,11 @@ footer p {
       '<section class="request-panel"><div><span class="pill light">맞춤 제작 신청</span><h2>어디에서 이동이<br>불편하신가요?</h2>' +
       '<p>본인, 보호자, 복지사 누구나 신청할 수 있어요.<br>불편한 상황과 치수를 알려주시면 담당자가 확인합니다.</p>' +
       '<a class="button white" href="#apply">' + ico('plus', 20) + '새 신청 시작하기</a></div><ol class="process-preview">' +
-      '<li><span>' + ico('ruler') + '</span><div><strong>생활환경에 맞게 측정</strong><p>문턱·지팡이·설치 공간을 확인해요.</p></div></li>' +
+      '<li><span>' + ico('ruler') + '</span><div><strong>생활환경에 맞게 측정</strong><p>문턱·지팡이·걸 곳의 치수를 확인해요.</p></div></li>' +
       '<li><span>' + ico('box') + '</span><div><strong>개인에게 맞는 설계와 제작</strong><p>측정값을 바탕으로 시험 제작해요.</p></div></li>' +
       '<li><span>' + ico('shield') + '</span><div><strong>검증을 마친 뒤 전달</strong><p>담당자가 출력물의 안전성을 검토해요.</p></div></li></ol></section>' +
       '<section class="section"><div class="section-heading"><div><span class="eyebrow">맞춤형 보조장치</span><h2>필요한 도움을 선택하세요</h2></div>' +
-      '<span class="muted">3가지 이동보조 품목</span></div><div class="product-grid">' + productCard('ramp') + productCard('tip') + productCard('holder') + '</div></section>' +
+      '<span class="muted">3가지 이동보조 품목</span></div><div class="product-grid">' + ORDER.map(productCard).join('') + '</div></section>' +
       '<section class="section"><div class="section-heading"><h2>내 신청 현황</h2><a href="#applications">전체 보기</a></div>' + status + '</section>' +
       '<div class="help-strip">' + ico('check', 22) + '<p>사진에는 얼굴·주소가 보이지 않게 촬영해 주세요. 보조장치와 설치 공간만 있으면 충분해요.</p></div></div>');
   }
@@ -1295,7 +1300,7 @@ footer p {
   }
   function viewApply(initial) {
     if (!A || (initial && A.kind !== initial)) A = freshApply(initial || (A && A.kind) || 'ramp');
-    var options = Object.keys(P).map(function (k) {
+    var options = ORDER.map(function (k) {
       return '<label class="' + (A.kind === k ? 'selected' : '') + '"><input type="radio" name="product" value="' + k + '"' + (A.kind === k ? ' checked' : '') +
         '><strong>' + P[k].name + '</strong><small>' + (P[k].important ? '안전 검증 필수' : '선택 품목') + '</small></label>';
     }).join('');
@@ -1306,11 +1311,11 @@ footer p {
       '<label>사용하실 분의 이름<input name="beneficiary_name" required maxlength="60" autocomplete="name"></label>' +
       '<label>연락 가능한 전화번호<input name="contact" type="tel" autocomplete="tel" required minlength="8" maxlength="30" placeholder="010-0000-0000"></label></div>' +
       '<label>어떤 상황에서 불편하신가요?<textarea name="problem" required minlength="5" maxlength="2000" placeholder="예: 지팡이를 짚고 현관 문턱을 넘기 어려워요."></textarea></label>' +
-      '<label>사용 장소와 바닥·설치 환경<textarea name="environment" required minlength="2" maxlength="1000" placeholder="실내/실외, 바닥 재질, 물기 여부, 이동보조기 사용 여부 등을 알려주세요. 거치대는 고정 방식도 적어주세요."></textarea></label></section>' +
+      '<label>사용 장소와 바닥·설치 환경<textarea name="environment" required minlength="2" maxlength="1000" placeholder="실내/실외, 바닥 재질, 물기 여부, 이동보조기 사용 여부 등을 알려주세요. 손잡이는 걸어 둘 가구도 적어주세요."></textarea></label></section>' +
       '<section class="card"><div class="step-heading"><span>03</span><h2>치수와 사진</h2></div>' +
       '<p class="muted">모든 치수의 단위는 mm입니다. 정확한 값을 모르면 담당자와 측정한 뒤 신청해 주세요.</p>' +
       '<div class="photo-measurement" id="pm"></div><div class="field-grid" id="mfields"></div></section>' +
-      '<section class="card"><h2>신청 전 확인</h2><p>문턱 경사로와 지팡이 팁은 낙상에 영향을 줄 수 있습니다. 신청은 제작 요청이며, 담당자가 치수와 시험 결과를 검토한 뒤 사용을 승인합니다.</p>' +
+      '<section class="card"><h2>신청 전 확인</h2><p>문턱 경사로, 지팡이 팁, 걸이식 손잡이는 낙상에 영향을 줄 수 있습니다. 신청은 제작 요청이며, 담당자가 치수와 시험 결과를 검토한 뒤 사용을 승인합니다.</p>' +
       '<details><summary>참여 및 개인정보 처리 동의 내용</summary><p>이름, 연락처, 생활환경, 치수, 사진을 맞춤 제작·연락·사용 평가 목적으로 수집합니다. 신청자와 권한을 부여받은 운영 담당자만 조회합니다. 보호자·복지사는 사용하실 분에게 내용을 설명하고 동의를 확인해 주세요. 참여 종료 후 1년 이내 삭제하며, 동의 철회·삭제는 담당 기관에 요청할 수 있습니다. 동의하지 않으면 신청할 수 없습니다. (동의서 v1, 2026.10.09)</p></details>' +
       '<label class="checkbox"><input type="checkbox" name="consent" required><span>참여와 개인정보 처리에 동의하며, 대리 신청 시 본인의 동의를 확인했습니다.</span></label></section>';
     mount('<div class="container form-width"><span class="eyebrow">맞춤형 이동보조</span><h1>새 보조장치 신청</h1>' +
@@ -1570,7 +1575,7 @@ footer p {
     else if (h === 'login') viewAuth('login');
     else if (h === 'signup') viewAuth('signup');
     else if (h === 'forgot' || h === 'reset') viewAuth('forgot');
-    else if (h === 'apply' || /^apply-(ramp|tip|holder)$/.test(h)) { if (!requireUser()) return; viewApply(h.slice(6) || null); }
+    else if (h === 'apply' || /^apply-(ramp|tip|handle|holder)$/.test(h)) { if (!requireUser()) return; var k = h.slice(6); viewApply(k === 'holder' ? 'handle' : (k || null)); }
     else if (h === 'applications') { if (!requireUser()) return; viewList(); }
     else if (h.indexOf('app-') === 0) { if (!requireUser()) return; viewDetail(h.slice(4)); }
     else if (h === 'privacy') viewPrivacy();
@@ -1586,7 +1591,7 @@ footer p {
   function start(d) {
     loadSaved();
     if (d && d.S && Array.isArray(d.S.apps)) S = d.S;
-    if (d && d.apply && P[d.apply.kind]) { A = freshApply(d.apply.kind); A.values = d.apply.values || {}; }
+    if (d && d.apply && ORDER.indexOf(d.apply.kind) >= 0) { A = freshApply(d.apply.kind); A.values = d.apply.values || {}; }
     renderNav(); route();
     if (d && d.form && d.view === location.hash) {
       Object.keys(d.form).forEach(function (k) {
